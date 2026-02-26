@@ -1,0 +1,573 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Better default tap highlights */
+  html {
+    -webkit-tap-highlight-color: transparent;
+    @apply antialiased;
+  }
+
+  /* Smooth scrolling but prevent on drag */
+  body {
+    @apply overflow-hidden;
+  }
+
+  /* Improve font rendering */
+  * {
+    @apply box-border;
+  }
+
+  /* Better focus styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-gray-900;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Custom scrollbar for webkit browsers */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-gray-800 rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 dark:bg-gray-600 rounded-full hover:bg-gray-500 dark:hover:bg-gray-500 transition-colors;
+  }
+
+  /* Custom breakpoint for extra small devices */
+  @media (min-width: 480px) {
+    .xs\:inline {
+      display: inline;
+    }
+  }
+
+  /* Drag active state */
+  .dragging-active {
+    @apply cursor-grabbing;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Prevent pull-to-refresh while dragging */
+  .drag-overscroll {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Touch feedback */
+  .touch-feedback {
+    @apply relative overflow-hidden;
+  }
+
+  .touch-feedback::after {
+    content: '';
+    @apply absolute inset-0 bg-black opacity-0 transition-opacity duration-200;
+    pointer-events: none;
+  }
+
+  .touch-feedback:active::after {
+    @apply opacity-10;
+  }
+
+  /* Safe area insets for modern phones */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-left {
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .safe-right {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Improved tap targets */
+  .tap-target {
+    @apply relative;
+  }
+
+  .tap-target::before {
+    content: '';
+    @apply absolute -inset-2;
+  }
+
+  /* Loading shimmer effect */
+  .shimmer {
+    @apply relative overflow-hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Scale animation for active states */
+  .scale-active {
+    @apply transition-transform duration-150;
+  }
+
+  .scale-active:active {
+    @apply scale-95;
+  }
+
+  /* Drag preview (for custom drag image) */
+  .drag-preview {
+    @apply fixed z-50 pointer-events-none opacity-90 shadow-2xl;
+    filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04)) drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));
+    transform: rotate(2deg) scale(1.05);
+  }
+
+  /* Drop zone highlight */
+  .drop-zone-active {
+    @apply ring-4 ring-blue-400 ring-opacity-50 bg-blue-50 dark:bg-blue-900 dark:bg-opacity-20;
+    transition: all 0.2s ease;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    @apply bg-white/10 dark:bg-gray-900/10 backdrop-blur-lg backdrop-saturate-150;
+  }
+
+  /* Text balance for better typography */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Drag handle indicator */
+  .drag-handle {
+    @apply cursor-move opacity-50 hover:opacity-100 transition-opacity;
+    touch-action: manipulation;
+  }
+
+  .drag-handle::before {
+    content: '⋮⋮';
+    @apply text-gray-400 text-sm;
+    letter-spacing: 2px;
+  }
+
+  /* Mobile drawer animation */
+  .slide-in-left {
+    animation: slideInLeft 0.3s ease-out;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .slide-out-left {
+    animation: slideOutLeft 0.3s ease-out;
+  }
+
+  @keyframes slideOutLeft {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Fade animation for overlay */
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Pulse animation for drag targets */
+  .pulse-on-drag {
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  /* Success animation */
+  .success-pop {
+    animation: successPop 0.3s ease-out;
+  }
+
+  @keyframes successPop {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Fruit card styles */
+  .fruit-card {
+    @apply relative overflow-hidden transition-all duration-300;
+  }
+
+  .fruit-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full;
+  }
+
+  .fruit-card:hover::before {
+    @apply translate-x-full transition-transform duration-1000;
+  }
+
+  /* Floating action button */
+  .fab {
+    @apply fixed bottom-6 right-6 w-14 h-14 rounded-full bg-blue-600 text-white shadow-lg 
+           flex items-center justify-center cursor-pointer transition-all duration-300
+           hover:bg-blue-700 hover:scale-110 hover:shadow-xl
+           active:scale-95 z-50;
+  }
+
+  /* Toast notification */
+  .toast {
+    @apply fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-3 bg-gray-900 text-white 
+           rounded-lg shadow-2xl z-50 flex items-center gap-3 min-w-[300px] max-w-[90vw]
+           animate-slide-up;
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translate(-50%, 100%);
+      opacity: 0;
+    }
+    to {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+}
+
+/* Smooth transitions for theme switching */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* Disable transitions on page load to prevent flicker */
+.preload * {
+  transition: none !important;
+}
+
+/* Better touch targets on mobile */
+@media (max-width: 768px) {
+  button, 
+  [role="button"],
+  .cursor-move,
+  [draggable="true"] {
+    min-height: 48px;
+    min-width: 48px;
+    touch-action: manipulation;
+  }
+
+  /* Increase spacing for better touch */
+  .gap-3 {
+    gap: 0.75rem;
+  }
+
+  /* Larger padding for touch */
+  .px-6 {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+}
+
+/* Prevent text selection while dragging */
+.dragging,
+[draggable="true"]:active {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Mobile-specific drag styles */
+@media (hover: none) and (pointer: coarse) {
+  /* Active states for touch */
+  button:active,
+  [role="button"]:active,
+  .cursor-move:active,
+  [draggable="true"]:active {
+    opacity: 0.8;
+    transform: scale(0.97);
+    transition: transform 0.1s;
+  }
+
+  /* Disable hover effects on mobile */
+  .hover\:scale-105:hover {
+    transform: none;
+  }
+
+  .hover\:shadow-lg:hover {
+    box-shadow: none;
+  }
+
+  /* Better touch scrolling */
+  .overflow-y-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Larger hit area for drag handles */
+  .drag-handle::before {
+    @apply p-2;
+  }
+}
+
+/* Dark mode optimizations */
+.dark {
+  color-scheme: dark;
+}
+
+/* Prevent pull-to-refresh while dragging on mobile */
+body.dragging-active {
+  overscroll-behavior: contain;
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 dark:bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500 dark:bg-gray-500;
+}
+
+/* Safe area for notched phones */
+@supports (padding: max(0px)) {
+  .safe-inset {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  * {
+    @apply border-2;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Landscape mode adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+  .fruit-header {
+    @apply py-2;
+  }
+  
+  .fruit-item {
+    @apply py-1;
+  }
+}
+
+/* Loading state */
+.loading {
+  @apply relative text-transparent transition-none;
+}
+
+.loading::after {
+  content: '';
+  @apply absolute inset-0 m-auto w-6 h-6 border-2 border-gray-300 border-t-blue-600 rounded-full;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error state */
+.error-shake {
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-2px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(2px);
+  }
+}
+
+/* Tooltip styles */
+.tooltip {
+  @apply relative;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  @apply absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-xs text-white bg-gray-900 rounded opacity-0 pointer-events-none whitespace-nowrap transition-opacity z-50;
+}
+
+.tooltip:hover::after {
+  @apply opacity-100;
+}
+
+/* Mobile tooltip adjustment */
+@media (max-width: 768px) {
+  .tooltip::after {
+    display: none;
+  }
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-gray-900;
+}
+
+/* Disabled state */
+.disabled,
+:disabled {
+  @apply opacity-50 cursor-not-allowed pointer-events-none;
+}
+
+/* Selection styles */
+::selection {
+  @apply bg-blue-500 text-white;
+}
+
+::-moz-selection {
+  @apply bg-blue-500 text-white;
+}
+
+/* Fruit-specific styles */
+.fruit-item-dragging {
+  @apply opacity-50 scale-105 shadow-2xl rotate-2;
+  filter: drop-shadow(0 20px 13px rgb(0 0 0 / 0.03)) drop-shadow(0 8px 5px rgb(0 0 0 / 0.08));
+}
+
+.fruit-drop-target {
+  @apply relative;
+}
+
+.fruit-drop-target::before {
+  content: '';
+  @apply absolute -inset-1 border-2 border-dashed border-blue-500 rounded-full opacity-0 transition-opacity;
+}
+
+.fruit-drop-target:hover::before {
+  @apply opacity-100;
+}
+
+/* Empty state animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Grid backgrounds for empty states */
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .bg-grid-pattern {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
